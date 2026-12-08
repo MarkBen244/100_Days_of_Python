@@ -1,52 +1,115 @@
-# 🐍 Python Projects
+# 🐍 100 Days of Python
 
 Welcome to my Python projects repository!
 
-This repository documents my progression from learning Python fundamentals to building more structured, object-oriented applications. Each project was created as a hands-on way to practice programming concepts, solve problems, and improve my ability to write clean and organized code.
+This repository documents my progression through the **100 Days of Code: Python** course. I started with Python fundamentals, moved on to object-oriented applications and graphical apps, and am now building programs that work with real-world APIs. Each project was a hands-on way to practise programming concepts, solve problems and improve my ability to write clean, organised code.
 
 ## 🚀 What You'll Find
 
-The projects in this repository cover concepts such as:
+The projects in this repository cover:
 
-* Python fundamentals
-* Variables, conditionals, and loops
-* Functions and data structures
-* Lists and dictionaries
-* Object-Oriented Programming (OOP)
-* Classes and objects
-* Modular project structure
-* User input and game logic
-* Collision detection
-* Basic software design
-* Debugging and problem-solving
+* Python fundamentals: variables, conditionals, loops and functions
+* Lists, dictionaries and comprehensions
+* Object-Oriented Programming (OOP): classes, objects and multi-file projects
+* Games and graphics with **Turtle**
+* Desktop GUIs with **Tkinter**
+* Working with files, CSV and JSON data (including **pandas**)
+* Error handling with `try` / `except`
+* Calling REST APIs with **requests** (GET, POST, PUT, authentication, API keys)
+* Automation: sending emails (`smtplib`) and SMS (**Twilio**)
+* Keeping secrets out of code with `.env` files
+* Logging, HTTP caching and automated testing with `unittest`
 
 ## 🎮 Projects
 
-| Project                | Description                                                     | Concepts                |
-| ---------------------- | --------------------------------------------------------------- | ----------------------- |
-| ☕ **Coffee Machine**   | Coffee machine simulation with resources and payment processing | OOP, Classes, Modules   |
-| 🧠 **True/False Quiz** | Interactive quiz with questions and score tracking              | OOP, Classes, Lists     |
-| 🐢 **Turtle Race**     | Randomized turtle racing game with player betting               | Turtle, Loops, Random   |
-| 🐍 **Snake Game**      | Classic Snake game with movement, food, and collision detection | OOP, Turtle, Game Logic |
-| 🏓 **Ping Pong**       | Two-player Pong game with scoring and collision detection       | OOP, Turtle, Game Logic |
-| 🎯 **Hangman**         | Animal-themed Hangman game with limited lives and visual stages | Functions, Lists, Loops |
+### 🧱 Python Fundamentals
+
+| Day | Project | Description |
+| --- | --- | --- |
+| 2 | [💰 Tip Calculator](Day%202--Tip%20Calulator) | Splits a restaurant bill between people, including the tip |
+| 3 | [🎢 Treasure Island & Roller Coaster](Day%203--Treasure%20Game) | Choice-based adventure and a ticket-pricing program using conditionals |
+| 4 | [🪙 Coin Toss & Rock Paper Scissors](Day%204--Heads%20or%20Tails%20and%20Rock%20Paper%20Scissors) | Random coin flips and a Rock Paper Scissors game against the computer |
+| 5 | [🔐 Password Generator](Day%205--Password%20Generator) | Builds a random password from chosen numbers of letters, digits and symbols |
+| Capstone | [🎯 Hangman](Hangman%20Capstone%20Project) | Animal-themed Hangman with limited lives and ASCII-art stages (capstone) |
+| 8 | [🔐 Caesar Cipher](Day%208--Text%20Encypter) | Encodes and decodes messages with the Caesar cipher |
+| 9 | [💰 Silent Auction](Day%209--Blind%20Auction%20Game) | Collects bids from several players and announces the highest bidder |
+| 10 | [🧮 Calculator](Day%2010--Calculator) | Arithmetic calculator that can keep working with the previous result |
+| 11 | [🃏 Blackjack](Day%2011--Black%20Jack%20Card%20Game!) | Blackjack against the computer, with Aces and Blackjack handled |
+| 12 | [🎯 Number Guessing Game](Day%2012--Number%20Guesiing%20Game) | Guess a number from 1 to 100 on easy or hard difficulty |
+| 14 | [📈 Higher or Lower](Day%2014) | Guess which of two people has the higher search score |
+
+### 🧩 Object-Oriented Programming & Turtle Graphics
+
+| Day | Project | Description |
+| --- | --- | --- |
+| 15 | [☕ Coffee Machine](Day%2015--Cofee%20Machine) | Orders drinks, takes virtual coins, gives change and tracks resources |
+| 16 | [☕ OOP Coffee Machine](Day%2016--Cofee%20Machine%20OOP) | The same coffee machine rebuilt with classes and objects |
+| 17 | [🧠 True/False Quiz](Day%2017--Knowledge%20Quiz%20Game) | Command-line quiz with question objects and score tracking |
+| 18 | [🎨 Turtle Practice](Day%2018--Turtle%20Library%20Practice) | Drawing shapes and patterns with the Turtle library |
+| 19 | [🐢 Turtle Race](Day%2019--Turtle%20Race%20Bet!!) | Randomised turtle race where the player bets on the winner |
+| 20–21 | [🐍 Snake Game](Day%2020%20%26%2021--Popular%20Snake%20Game) | Classic Snake with food, a growing tail, collision detection and a high score |
+| 23 | [🏓 Ping Pong](Day%2023--%20Ping%20Pong%20Game) | Two-player Pong with paddles, ball physics and scoring |
+| 23 | [🐢 Turtle Crossing](Day%2023--Turtle%20Road%20Crossing%20Game) | Guide a turtle across a busy road while the cars get faster |
+
+### 📂 Files, Data & GUIs
+
+| Day | Project | Description |
+| --- | --- | --- |
+| 24 | [✉️ Mail Merge](Day%2024--Mail%20Merge) | Creates a personalised invitation letter for every name in a file |
+| 25 | [🗺️ Guess the US States](Day%2025--Guess%20The%20USA%20States!) | Map quiz to name all 50 states, using pandas and CSV data |
+| 26 | [🔤 NATO Alphabet](Day%2026--NATO%20Alphabets) | List and dictionary comprehension practice |
+| 27 | [🖼️ First GUI](Day%2027--GUI) | Tkinter basics: labels, buttons, entries and the grid layout |
+| 28 | [🍅 Pomodoro Timer](Day%2028--Pomodoro%20Timer) | Tkinter work/break timer for productivity |
+| 29 | [🔑 Password Manager](Day%2029--Password%20Generator%20GUI) | Tkinter app that generates, saves and searches passwords in a JSON file |
+| 32 | [🃏 French Flashcards](Day%2032--Flashcard%20App) | Tkinter flashcard app that tracks which words you still need to learn |
+
+### 🌐 APIs & Automation
+
+| Day | Project | Description |
+| --- | --- | --- |
+| 33 | [🎂 Automated Birthday Emails](Day%2033--Automated%20Emails) | Sends personalised birthday emails using `smtplib` and a CSV file |
+| 34 | [🛰️ ISS Overhead Notifier](Day%2034--Space%20Station%20Locator) | Emails you when the International Space Station is overhead at night |
+| 35 | [❓ Quizzler](Day%2035--QUIZLLER!!) | Tkinter quiz app with questions from the Open Trivia Database API |
+| 36 | [🌧️ Rain Detector](Day%2036%20--Rain%20Detector) | Checks the weather forecast and sends an SMS through Twilio if rain is coming |
+| 37 | [📉 Stock Market News Alert](Day%2037--Stock%20Market) | SMS news alerts when a stock's price changes significantly |
+| 38 | [🚴 Habit Tracker](Day%2038%20--Habbit%20Tracker) | Records daily cycling distance in a Pixela graph |
+| 39 | [🏋️ Workout Tracker](Day%2039--Workout%20Tracker) | Turns plain-English workouts into Google Sheets rows |
+| Capstone | [✈️ Flight Deal Finder](Flight%20Tracker%20Capstone%20Project) | Searches Google Flights through SerpAPI, sends SMS deal alerts and updates a Google Sheet. Includes logging, caching and 44 automated tests (capstone) |
 
 ## 📈 My Progress
 
-These projects represent different stages of my Python learning journey. I started with fundamental programming concepts and gradually moved toward object-oriented programming and multi-file applications.
+These projects show the stages of my Python learning journey. I started with programs of a few lines, moved on to object-oriented and multi-file applications, then built desktop GUIs. Now I'm connecting programs to real services through APIs.
 
-I'm continuing to build on these foundations as I progress toward more advanced areas of software development, including **Git, Linux, Cloud Computing, and DevOps**.
+The **Flight Deal Finder** capstone is my most complete project so far. It brings several APIs together, stores credentials safely in `.env` files, handles errors without crashing, and is tested with mocked API responses.
+
+I'm continuing to build on these foundations as I move towards more advanced areas of software development, including **Git, Linux, Cloud Computing and DevOps**.
 
 ## 🛠️ Technologies
 
 * **Python**
 * **Object-Oriented Programming**
-* **Turtle Graphics**
+* **Turtle Graphics** and **Tkinter**
+* **pandas**
+* **requests**, **requests-cache** and REST APIs (Sheety, SerpAPI, Pixela, Open Trivia DB, Open Notify, weather, stock and news APIs)
+* **Twilio** (SMS) and **smtplib** (email)
+* **python-dotenv**
+* **unittest**
 * **Git & GitHub**
+
+## ▶️ Running a Project
+
+Most projects run on their own:
+
+```bash
+cd "Day 19--Turtle Race Bet!!"
+python main.py
+```
+
+Projects that use API keys (Day 36 onwards) need packages and API keys. Each of them has its own README with setup steps and a `.env.example` listing the required settings. Secrets are never committed to this repository.
 
 ## 🎯 What's Next?
 
-This repository will continue to evolve as I build more projects and apply what I learn. Future projects will become more complex and will focus on writing maintainable code, working with external tools and technologies, and eventually incorporating software development and DevOps practices.
+This repository will keep growing as I work through the course. Future projects will become more complex and will focus on writing maintainable code, working with external tools and technologies, and eventually bringing in software development and DevOps practices.
 
 ## 👤 Author
 

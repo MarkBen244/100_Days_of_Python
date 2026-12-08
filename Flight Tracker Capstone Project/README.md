@@ -22,7 +22,7 @@ Checks return-flight prices from **Budapest (BUD)** to the destinations in a Goo
 ## Setup (Windows)
 
 ```powershell
-cd "Flight Trackser Capstone Project"
+cd "Flight Tracker Capstone Project"
 py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 copy .env.example .env      # then fill in your own values
