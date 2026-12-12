@@ -6,25 +6,30 @@ logger = logging.getLogger(__name__)
 class FlightData:
     # This class is responsible for structuring the flight data.
 
-    def __init__(self, price, origin_airport, destination_airport, out_date, return_date):
+    def __init__(self, price, origin_airport, destination_airport, out_date, return_date, stops=0):
         self.price = price                              # a number, or "N/A" when no flight was found
         self.origin_airport = origin_airport            # IATA code, e.g. "BUD"
         self.destination_airport = destination_airport  # IATA code, e.g. "CDG"
         self.out_date = out_date                        # "YYYY-MM-DD"
         self.return_date = return_date                  # "YYYY-MM-DD"
+        self.stops = stops                              # stops on the OUTBOUND journey (0 = direct)
 
     def is_valid(self) -> bool:
         """True when this object describes a real flight (not the "N/A" placeholder)."""
         return self.price != "N/A"
 
+    def is_direct(self) -> bool:
+        """True for a flight with no stopovers on the way there."""
+        return self.stops == 0
+
     def __repr__(self) -> str:
         return (f"FlightData(price={self.price!r}, {self.origin_airport}->{self.destination_airport}, "
-                f"out={self.out_date}, return={self.return_date})")
+                f"out={self.out_date}, return={self.return_date}, stops={self.stops})")
 
 
 def _no_flight() -> FlightData:
     """The placeholder returned whenever no usable flight exists."""
-    return FlightData("N/A", "N/A", "N/A", "N/A", "N/A")
+    return FlightData("N/A", "N/A", "N/A", "N/A", "N/A", stops="N/A")
 
 
 def _parse_price(value) -> int | float | None:
@@ -55,7 +60,8 @@ def find_cheapest_flight(data, return_date) -> FlightData:
     `return_date` is the date we asked for; the first search response only
     describes the outbound legs, so we pass the return date in ourselves.
 
-    For a round-trip search, each option's "price" is the total round-trip price.
+    Each option's "flights" list holds one entry per plane journey (segment), so
+    the number of stops is len(flights) - 1 - the same formula the course uses.
     Returns a FlightData whose price is "N/A" if nothing usable was found.
     """
     if not isinstance(data, dict):
@@ -105,6 +111,7 @@ def find_cheapest_flight(data, return_date) -> FlightData:
                 destination_airport=destination_code,
                 out_date=departure_time.split(" ")[0],
                 return_date=str(return_date),
+                stops=len(legs) - 1,
             )
 
     if cheapest is None:

@@ -1,11 +1,13 @@
-"""Flight Deal Finder - Day 39 capstone.
+"""Flight Deal Finder - Day 39 capstone (Part 2).
 
 Reads destinations and price thresholds from Google Sheets (via Sheety), searches
-SerpAPI Google Flights for a return trip to each one, and sends an SMS through
-Twilio when a flight is cheaper than the sheet's "Lowest Price".
+SerpAPI Google Flights for a return trip to each one - direct flights first, then
+flights with stops if there is no direct one - and when a flight is cheaper than the
+sheet's "Lowest Price" it sends you an SMS (Twilio) and emails every registered
+customer from the "users" sheet (Google Form sign-ups).
 
-Run:   python main.py            (real run: may send SMS and update the sheet)
-       python main.py --dry-run  (searches only: no SMS, no sheet updates)
+Run:   python main.py            (real run: may send SMS/emails and update the sheet)
+       python main.py --dry-run  (searches only: no SMS, no emails, no sheet updates)
 """
 import argparse
 import logging
@@ -31,10 +33,12 @@ CACHE_SECONDS = 3600                        # reuse identical flight searches fo
 
 REQUIRED_SETTINGS = [
     "ORIGIN_IATA", "CURRENCY", "ADULTS", "TRIP_DURATION_DAYS",
-    "SHEETY_ENDPOINT", "SHEETY_USERNAME", "SHEETY_PASSWORD",
+    "SHEETY_USERNAME", "SHEETY_PASSWORD",
     "SERPAPI_API_KEY",
     "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_VIRTUAL_NUMBER", "TWILIO_VERIFIED_NUMBER",
 ]
+# Only needed when SEND_EMAILS=true.
+EMAIL_SETTINGS = ["SMTP_ADDRESS", "SMTP_PORT", "EMAIL_ADDRESS", "EMAIL_PASSWORD"]
 
 logger = logging.getLogger("flight_deals")
 
@@ -51,6 +55,17 @@ def setup_logging() -> None:
     logging.basicConfig(level=logging.INFO, handlers=[console, log_file], force=True)
     # Twilio's own logger prints full request details (phone numbers) at INFO - keep it quiet.
     logging.getLogger("twilio").setLevel(logging.WARNING)
+    # Make sure "€" prints in a Windows terminal too.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+
+def read_true_false(name: str, default: str) -> bool:
+    """Read a true/false setting from .env, or exit with a clear message."""
+    value = os.getenv(name, default).strip().lower()
+    if value not in ("true", "false"):
+        sys.exit(f"{name} in .env must be 'true' or 'false'.")
+    return value == "true"
 
 
 def load_settings() -> dict[str, Any]:
@@ -70,11 +85,32 @@ def load_settings() -> dict[str, Any]:
             sys.exit(f"{name} in .env must be a whole number of at least 1.")
         settings[name] = int(settings[name])
 
-    trial_mode = os.getenv("TWILIO_TRIAL_MODE", "true").strip().lower()
-    if trial_mode not in ("true", "false"):
-        sys.exit("TWILIO_TRIAL_MODE in .env must be 'true' or 'false'.")
-    settings["TWILIO_TRIAL_MODE"] = trial_mode == "true"
+    # Prices sheet: new name SHEETY_PRICES_ENDPOINT, old name SHEETY_ENDPOINT still accepted.
+    prices_endpoint = os.getenv("SHEETY_PRICES_ENDPOINT", "").strip() or os.getenv("SHEETY_ENDPOINT", "").strip()
+    if not prices_endpoint:
+        sys.exit("Missing settings in .env: SHEETY_PRICES_ENDPOINT (see .env.example).")
+    settings["SHEETY_PRICES_ENDPOINT"] = prices_endpoint
+    # Users sheet (Google Form sign-ups). Optional: without it the app simply doesn't email anyone.
+    settings["SHEETY_USERS_ENDPOINT"] = os.getenv("SHEETY_USERS_ENDPOINT", "").strip()
+
+    settings["TWILIO_TRIAL_MODE"] = read_true_false("TWILIO_TRIAL_MODE", "true")
     settings["TWILIO_TRIAL_TEMPLATE"] = os.getenv("TWILIO_TRIAL_TEMPLATE", "").strip() or "sms_account_alerts"
+
+    # Email: off unless SEND_EMAILS=true. Only then are the SMTP settings required.
+    settings["SEND_EMAILS"] = read_true_false("SEND_EMAILS", "false")
+    for name in EMAIL_SETTINGS:
+        settings[name] = os.getenv(name, "").strip()
+    settings["EMAIL_PROVIDER"] = os.getenv("EMAIL_PROVIDER", "").strip().lower()
+    if settings["SEND_EMAILS"]:
+        missing = [name for name in EMAIL_SETTINGS if not settings[name]]
+        if not settings["SHEETY_USERS_ENDPOINT"]:
+            missing.append("SHEETY_USERS_ENDPOINT")
+        if missing:
+            sys.exit(f"SEND_EMAILS=true but these settings are missing: {', '.join(missing)}.")
+    port = settings["SMTP_PORT"] or "587"
+    if not port.isdigit():
+        sys.exit("SMTP_PORT in .env must be a number (Gmail uses 587).")
+    settings["SMTP_PORT"] = int(port)
     return settings
 
 
@@ -121,8 +157,49 @@ def is_deal(flight: FlightData, threshold: float) -> bool:
 
 
 def describe(flight: FlightData, currency: str) -> str:
-    return (f"{currency} {flight.price} | {flight.origin_airport} -> {flight.destination_airport} | "
+    kind = "direct" if flight.is_direct() else f"{flight.stops} stop(s)"
+    return (f"{currency} {flight.price} | {flight.origin_airport} -> {flight.destination_airport} ({kind}) | "
             f"out {flight.out_date} | return {flight.return_date}")
+
+
+def search_cheapest_flight(flight_search: FlightSearch, settings: dict[str, Any], city: str, iata_code: str,
+                           out_date: date, return_date: date) -> FlightData:
+    """Course Part 2 strategy: look for direct flights first; only if there are none, allow stops.
+
+    Raises FlightSearchError if a search fails - a failed search is NOT the same as "no flights",
+    so in that case we don't fall back to the indirect search.
+    """
+    search_options = {"currency": settings["CURRENCY"], "adults": settings["ADULTS"]}
+
+    logger.info("Getting direct flights to %s...", city)
+    data = flight_search.check_flights(settings["ORIGIN_IATA"], iata_code, out_date, return_date,
+                                       is_direct=True, **search_options)
+    cheapest = find_cheapest_flight(data, return_date)
+    if cheapest.is_valid():
+        logger.info("Cheapest direct flight to %s: %s %s.", city, settings["CURRENCY"], cheapest.price)
+        return cheapest
+
+    logger.info("No direct flight found to %s. Looking for indirect flights...", city)
+    data = flight_search.check_flights(settings["ORIGIN_IATA"], iata_code, out_date, return_date,
+                                       is_direct=False, **search_options)
+    cheapest = find_cheapest_flight(data, return_date)
+    if cheapest.is_valid():
+        logger.info("Cheapest indirect flight to %s: %s %s, number of stops: %s.",
+                    city, settings["CURRENCY"], cheapest.price, cheapest.stops)
+    return cheapest
+
+
+def load_customers(data_manager: DataManager, settings: dict[str, Any]) -> tuple[list[dict], bool]:
+    """Load the Google Form sign-ups once per run. Returns (customers, had_error)."""
+    if not settings.get("SHEETY_USERS_ENDPOINT"):
+        logger.info("SHEETY_USERS_ENDPOINT is not set - customer emails are skipped.")
+        return [], False
+    try:
+        return data_manager.get_customer_emails(), False
+    except SheetyError as error:
+        # Flights, SMS and price updates still work without the customer list.
+        logger.error("Could not load customers from the users sheet - %s", error)
+        return [], True
 
 
 # ---------------------------------------------------------------- main loop
@@ -130,8 +207,8 @@ def describe(flight: FlightData, currency: str) -> str:
 def run(data_manager: DataManager, flight_search: FlightSearch, notification_manager: NotificationManager,
         settings: dict[str, Any], today: date, dry_run: bool) -> dict:
     """Check every destination in the sheet. Returns counters describing what happened."""
-    summary = {"destinations": 0, "searched": 0, "no_flights": 0, "deals": 0, "notified": 0,
-               "updated": 0, "skipped": 0, "errors": 0}
+    summary = {"destinations": 0, "searched": 0, "no_flights": 0, "deals": 0, "sms_sent": 0,
+               "emails_sent": 0, "updated": 0, "skipped": 0, "errors": 0}
     currency = settings["CURRENCY"]
     out_date, return_date = calculate_dates(today, settings["TRIP_DURATION_DAYS"])
 
@@ -141,9 +218,13 @@ def run(data_manager: DataManager, flight_search: FlightSearch, notification_man
         logger.warning("The sheet has no destinations yet - add rows with City, IATA Code and Lowest Price.")
         return summary
 
+    customers, customer_error = load_customers(data_manager, settings)
+    if customer_error:
+        summary["errors"] += 1
+
     logger.info("Checking %d destination(s) from %s: out %s, return %s (%d adult(s), %s)%s.",
                 len(rows), settings["ORIGIN_IATA"], out_date, return_date, settings["ADULTS"], currency,
-                " [DRY RUN - no SMS, no sheet updates]" if dry_run else "")
+                " [DRY RUN - no SMS, no emails, no sheet updates]" if dry_run else "")
 
     for row in rows:
         city = row.get("city", "?") if isinstance(row, dict) else "?"
@@ -163,17 +244,15 @@ def run(data_manager: DataManager, flight_search: FlightSearch, notification_man
         iata_code = str(row["iataCode"]).strip().upper()
 
         try:
-            data = flight_search.check_flights(settings["ORIGIN_IATA"], iata_code, out_date, return_date,
-                                               currency=currency, adults=settings["ADULTS"])
+            cheapest = search_cheapest_flight(flight_search, settings, city, iata_code, out_date, return_date)
         except FlightSearchError as error:
             logger.error("%s: search failed - %s", city, error)
             summary["errors"] += 1
             continue
         summary["searched"] += 1
 
-        cheapest = find_cheapest_flight(data, return_date)
         if not cheapest.is_valid():
-            logger.info("%s (%s): no valid flights found.", city, iata_code)
+            logger.info("%s (%s): no suitable flight found (direct or indirect).", city, iata_code)
             summary["no_flights"] += 1
             continue
 
@@ -187,23 +266,34 @@ def run(data_manager: DataManager, flight_search: FlightSearch, notification_man
         logger.info("DEAL! %s: %s (threshold was %s %s).", city, describe(cheapest, currency), currency, threshold)
 
         if dry_run:
-            logger.info("%s: [DRY RUN] would send an SMS and set row %s lowestPrice %s -> %s.",
-                        city, row["id"], threshold, cheapest.price)
+            logger.info("%s: [DRY RUN] would send an SMS, email %d customer(s) and set row %s lowestPrice %s -> %s.",
+                        city, len(customers), row["id"], threshold, cheapest.price)
             continue
 
+        # 1. SMS to you (the owner).
+        sms_ok = False
         try:
             notification_manager.send_sms(cheapest, currency)
+            sms_ok = True
+            summary["sms_sent"] += 1
         except NotificationError as error:
-            # Don't update the sheet: next run will find the same deal and try the SMS again.
-            logger.error("%s: SMS failed, sheet NOT updated - %s", city, error)
+            logger.error("%s: SMS failed - %s", city, error)
             summary["errors"] += 1
-            continue
-        summary["notified"] += 1
 
+        # 2. One email per registered customer (only logs a preview while SEND_EMAILS=false).
+        emails_sent, emails_failed = notification_manager.send_emails(customers, city, cheapest, currency)
+        summary["emails_sent"] += emails_sent
+        if emails_failed:
+            summary["errors"] += 1
+
+        # 3. Update the sheet only if at least one alert went out - otherwise the next run tries again.
+        if not (sms_ok or emails_sent):
+            logger.error("%s: no alert was delivered, so the sheet was NOT updated.", city)
+            continue
         try:
             data_manager.update_lowest_price(row["id"], cheapest.price)
         except SheetyError as error:
-            logger.error("%s: SMS was sent, but the sheet update failed - %s", city, error)
+            logger.error("%s: alert sent, but the sheet update failed - %s", city, error)
             summary["errors"] += 1
             continue
         summary["updated"] += 1
@@ -212,9 +302,9 @@ def run(data_manager: DataManager, flight_search: FlightSearch, notification_man
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Find cheap return flights and get an SMS alert.")
+    parser = argparse.ArgumentParser(description="Find cheap return flights and send SMS/email alerts.")
     parser.add_argument("--dry-run", action="store_true",
-                        help="search and report deals, but don't send SMS or update the sheet")
+                        help="search and report deals, but don't send SMS/emails or update the sheet")
     args = parser.parse_args(argv)
 
     setup_logging()
@@ -225,17 +315,25 @@ def main(argv: list[str] | None = None) -> int:
         str(CACHE_FILE), backend="sqlite", expire_after=CACHE_SECONDS,
         allowable_codes=(200,), ignored_parameters=["api_key"],
     )
-    data_manager = DataManager(settings["SHEETY_ENDPOINT"], settings["SHEETY_USERNAME"], settings["SHEETY_PASSWORD"])
+    data_manager = DataManager(settings["SHEETY_PRICES_ENDPOINT"], settings["SHEETY_USERNAME"],
+                               settings["SHEETY_PASSWORD"], users_endpoint=settings["SHEETY_USERS_ENDPOINT"])
     flight_search = FlightSearch(settings["SERPAPI_API_KEY"], session=flight_session)
-    # Creating the Twilio client doesn't contact Twilio; only send_sms() does (never called in a dry run).
+    # Creating the Twilio client / storing SMTP settings doesn't contact anyone;
+    # only send_sms() / send_emails() do, and they are never called in a dry run.
     notification_manager = NotificationManager(
         settings["TWILIO_ACCOUNT_SID"], settings["TWILIO_AUTH_TOKEN"],
         from_number=settings["TWILIO_VIRTUAL_NUMBER"], to_number=settings["TWILIO_VERIFIED_NUMBER"],
         trial_mode=settings["TWILIO_TRIAL_MODE"], trial_template=settings["TWILIO_TRIAL_TEMPLATE"],
+        smtp_address=settings["SMTP_ADDRESS"], smtp_port=settings["SMTP_PORT"],
+        email_address=settings["EMAIL_ADDRESS"], email_password=settings["EMAIL_PASSWORD"],
+        send_emails_enabled=settings["SEND_EMAILS"],
     )
-    if settings["TWILIO_TRIAL_MODE"] and not args.dry_run:
-        logger.info("Twilio trial mode: SMS will be the '%s' template; full deal details are in this log.",
-                    settings["TWILIO_TRIAL_TEMPLATE"])
+    if not args.dry_run:
+        if settings["TWILIO_TRIAL_MODE"]:
+            logger.info("Twilio trial mode: SMS will be the '%s' template; full deal details are in this log.",
+                        settings["TWILIO_TRIAL_TEMPLATE"])
+        if not settings["SEND_EMAILS"]:
+            logger.info("SEND_EMAILS=false: customer emails are previewed in the log, not sent.")
 
     try:
         summary = run(data_manager, flight_search, notification_manager, settings, date.today(), args.dry_run)

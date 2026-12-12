@@ -73,5 +73,27 @@ class FlightDataTests(unittest.TestCase):
         self.assertFalse(FlightData("N/A", "N/A", "N/A", "N/A", "N/A").is_valid())
 
 
+class StopsTests(unittest.TestCase):
+
+    def test_direct_flight_has_zero_stops(self):
+        flight = find_cheapest_flight({"best_flights": [flight_option(150)]}, RETURN_DATE)
+        self.assertEqual(flight.stops, 0)
+        self.assertTrue(flight.is_direct())
+
+    def test_one_layover_means_one_stop(self):
+        data = {"best_flights": [flight_option(140, destination="LIS", layover_to="MUC")]}
+        flight = find_cheapest_flight(data, RETURN_DATE)
+        self.assertEqual(flight.stops, 1)
+        self.assertFalse(flight.is_direct())
+
+    def test_stops_belong_to_the_cheapest_option(self):
+        data = {"best_flights": [flight_option(300), flight_option(120, layover_to="VIE")]}
+        flight = find_cheapest_flight(data, RETURN_DATE)
+        self.assertEqual((flight.price, flight.stops), (120, 1))
+
+    def test_no_flight_has_na_stops(self):
+        self.assertEqual(find_cheapest_flight({}, RETURN_DATE).stops, "N/A")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -58,5 +58,28 @@ class FlightSearchTests(unittest.TestCase):
         self.assertNotIn("test-key", str(caught.exception))
 
 
+class DirectIndirectParameterTests(unittest.TestCase):
+
+    def test_direct_search_asks_for_nonstop_only(self):
+        search, session = make_search(fake_response(200, {}))
+        search.check_flights("BUD", "CDG", OUT, BACK, is_direct=True)
+        self.assertEqual(session.get.call_args.kwargs["params"]["stops"], "1")
+
+    def test_indirect_search_allows_any_number_of_stops(self):
+        search, session = make_search(fake_response(200, {}))
+        search.check_flights("BUD", "CDG", OUT, BACK, is_direct=False)
+        self.assertEqual(session.get.call_args.kwargs["params"]["stops"], "0")
+
+    def test_direct_is_the_default(self):
+        search, session = make_search(fake_response(200, {}))
+        search.check_flights("BUD", "CDG", OUT, BACK)
+        self.assertEqual(session.get.call_args.kwargs["params"]["stops"], "1")
+
+    def test_reply_that_is_not_an_object_raises(self):
+        search, _ = make_search(fake_response(200, ["unexpected"]))
+        with self.assertRaises(FlightSearchError):
+            search.check_flights("BUD", "CDG", OUT, BACK)
+
+
 if __name__ == "__main__":
     unittest.main()

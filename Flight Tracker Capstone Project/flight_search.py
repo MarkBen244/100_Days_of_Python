@@ -7,6 +7,10 @@ logger = logging.getLogger(__name__)
 
 SERPAPI_ENDPOINT = "https://serpapi.com/search"
 
+# SerpAPI's documented "stops" filter: "1" = nonstop only, "0" = any number of stops (the default).
+NONSTOP_ONLY = "1"
+ANY_NUMBER_OF_STOPS = "0"
+
 
 class FlightSearchError(Exception):
     """Raised when a flight search could not be completed."""
@@ -21,26 +25,30 @@ class FlightSearch:
         self._session = session or requests.Session()
         self._timeout = timeout
 
-    def check_flights(self, origin_code: str, destination_code: str, out_date: date, return_date: date,
-                      currency: str = "EUR", adults: int = 1) -> dict:
+    def check_flights(self, origin_city_code: str, destination_city_code: str, from_time: date, to_time: date,
+                      is_direct: bool = True, currency: str = "EUR", adults: int = 1) -> dict:
         """Search for return flights and return SerpAPI's JSON response as a dict.
 
+        is_direct=True  -> nonstop flights only
+        is_direct=False -> flights with any number of stops
+
         One call = one SerpAPI search (unless the identical search is still cached).
-        Raises FlightSearchError if the request fails.
+        Raises FlightSearchError if the request fails or the reply isn't usable JSON.
         """
         params = {
             "engine": "google_flights",
-            "departure_id": origin_code,
-            "arrival_id": destination_code,
-            "outbound_date": out_date.strftime("%Y-%m-%d"),
-            "return_date": return_date.strftime("%Y-%m-%d"),
+            "departure_id": origin_city_code,
+            "arrival_id": destination_city_code,
+            "outbound_date": from_time.strftime("%Y-%m-%d"),
+            "return_date": to_time.strftime("%Y-%m-%d"),
             "type": "1",          # 1 = round trip
+            "stops": NONSTOP_ONLY if is_direct else ANY_NUMBER_OF_STOPS,
             "adults": adults,
             "currency": currency,
             "hl": "en",
             "api_key": self._api_key,
         }
-        route = f"{origin_code}->{destination_code}"
+        route = f"{origin_city_code}->{destination_city_code} ({'direct' if is_direct else 'any stops'})"
 
         try:
             response = self._session.get(SERPAPI_ENDPOINT, params=params, timeout=self._timeout)
@@ -57,6 +65,9 @@ class FlightSearch:
             # SerpAPI explains the problem in "error" (e.g. invalid API key, bad airport code).
             message = data.get("error", "unknown error") if isinstance(data, dict) else "unknown error"
             raise FlightSearchError(f"SerpAPI error for {route} (HTTP {response.status_code}): {message}")
+
+        if not isinstance(data, dict):
+            raise FlightSearchError(f"SerpAPI sent an unexpected reply for {route} (not a JSON object).")
 
         if getattr(response, "from_cache", False):
             logger.info("Using cached search result for %s (no SerpAPI search used).", route)
