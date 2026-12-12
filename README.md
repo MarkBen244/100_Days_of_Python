@@ -74,13 +74,18 @@ The projects in this repository cover:
 | 37 | [📉 Stock Market News Alert](Day%2037--Stock%20Market) | SMS news alerts when a stock's price changes significantly |
 | 38 | [🚴 Habit Tracker](Day%2038%20--Habbit%20Tracker) | Records daily cycling distance in a Pixela graph |
 | 39 | [🏋️ Workout Tracker](Day%2039--Workout%20Tracker) | Turns plain-English workouts into Google Sheets rows |
-| Capstone | [✈️ Flight Deal Finder](Flight%20Tracker%20Capstone%20Project) | Searches Google Flights through SerpAPI, sends SMS deal alerts and updates a Google Sheet. Includes logging, caching and 44 automated tests (capstone) |
+| Capstone | [✈️ Flight Deal Finder](Flight%20Tracker%20Capstone%20Project) | Searches Google Flights through SerpAPI, looking for direct flights first and falling back to flights with stops. Sends SMS deal alerts and personalised emails to customers who signed up through a Google Form, then updates a Google Sheet. Includes logging, caching and 81 automated tests (capstone, parts 1 & 2) |
 
 ## 📈 My Progress
 
 These projects show the stages of my Python learning journey. I started with programs of a few lines, moved on to object-oriented and multi-file applications, then built desktop GUIs. Now I'm connecting programs to real services through APIs.
 
-The **Flight Deal Finder** capstone is my most complete project so far. It brings several APIs together, stores credentials safely in `.env` files, handles errors without crashing, and is tested with mocked API responses.
+The **Flight Deal Finder** capstone is my most complete project so far. It brings several APIs together, stores credentials safely in `.env` files, handles errors without crashing, and is tested with mocked API responses. In part 2 I extended it into a small customer alert service:
+- searches for direct flights first, then flights with stops
+- counts the stops on each flight
+- reads customer sign-ups from a Google Form
+- sends each customer their own email through Gmail SMTP, with no other customer's address visible
+- has a safety switch that keeps emails off until they're deliberately enabled
 
 I'm continuing to build on these foundations as I move towards more advanced areas of software development, including **Git, Linux, Cloud Computing and DevOps**.
 
@@ -91,6 +96,7 @@ I'm continuing to build on these foundations as I move towards more advanced are
 * **Turtle Graphics** and **Tkinter**
 * **pandas**
 * **requests**, **requests-cache** and REST APIs (Sheety, SerpAPI, Pixela, Open Trivia DB, Open Notify, weather, stock and news APIs)
+* **Google Sheets** and **Google Forms** (through Sheety)
 * **Twilio** (SMS) and **smtplib** (email)
 * **python-dotenv**
 * **unittest**
