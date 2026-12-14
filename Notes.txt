@@ -1,0 +1,599 @@
+DAY 2   
+ a = int(input("What is your number: "))
+ if a % 2 == 0:
+     print("Even")
+ else:
+     print("Odd")
+
+
+
+DAY 3   (CONDITIONAL STATEMENTS)
+
+==  Means Equality
+=   Means Assingment
+a % 2 == 0   Means if the remider of a/2 is 0
+
+bill= bill +3   is the same as     bill += 3
+
+A and B
+A or B
+not A
+
+DAY 4 (RANDOM INTEGERS)
+
+random.random()
+Return the next random floating-point number in the range 0.0 <= X < 1.0
+
+random.uniform(a, b)
+Return a random floating-point number N such that a <= N <= b for a <= b and b <= N <= a for b < a
+this is inclsiveof a and b 
+
+ramdon_integer = random.randint(1, 5)
+Returns a randon integer between the range of values
+
+we use[] for listing items like in an array  and the first index is 0,1,2,3.....
+.append function is use to add something to the back of the list  
+
+
+DAY 5  (FOR LOOP)
+for LOOP
+pasword generator
+you can convert a string to a list and back to string
+
+
+
+DAY 6    (FUNCTIONS, CODE BLOCKS AND WHILE LOOPS)
+
+To crete a function you have to define the cfunctioon then calll
+ # How to define a function
+# def my_function():
+#     print("Hello")
+#     print("Bye")
+
+# my_function()
+
+Reeborgs World Maze 4
+def right():
+    turn_left()
+    turn_left()
+    turn_left()
+while at_goal()!=True:
+    if right_is_clear():
+        right()
+        move()
+    elif front_is_clear():
+        move()
+    else:
+        turn_left()
+
+
+
+Day 7  HANGMAN PROJECT
+
+
+
+DAY 8   CEASER CIPHER
+
+def greet(name):
+    print("Hello", name)
+    print("Hows the weather like? ", name)
+
+
+    surname = input("Whats your surnname")
+       |         |
+       V         v
+parameter    arguement
+
+
+greet(surname)
+
+* Positional arguements and Key arguements
+You can use key arguements to resolve positional arguements.
+
+For Example:
+def greet_with(name, location):
+    print("Hello", name)
+    print("Hows the weather like in", location)
+
+
+greet_with(location="USA", name="Mark")
+
+
+
+DAY 9  Dictionaries and Nesting
+ To make dictionaries 
+  {Key: Value}
+
+programming_dictionaries = {
+    "Bug": "An error in a program that doesnt allow a program to work the way its supposed to",
+    "Function": "A piece of code that you can easily call over and over again",
+    "Loop": "The action of doing something over and over again"
+}
+print(programming_dictionaries["Function"])
+
+
+
+#Editting a key in a dictionary
+#Clearing a dictionary
+#Adding a key to a dictionary
+#Looping in a dictionary
+
+
+bids={}
+countinue_building=True
+while countinue_building==True:
+
+
+DAY 10  FUNCTIONS WITH OUTPUTS
+
+DOC STRINGS help to narate a defined function.
+they come up at the fist line after the colon of the finction are placed inside 3 appostrophe parrenthes("""_""")
+
+   *Return fuction useage
+
+
+
+name1 = input("Whats your first name? ")
+name2 = input("Whats your last name? ")
+
+
+def format_name(firstname, lastname):
+    """Takes The first and last name and capitalises the first letters"""
+    f_name = firstname.title()
+    l_name = lastname.title()
+    print(f_name, "", l_name)
+
+
+format_name(name1, name2)
+
+
+
+
+DAY 16  OBJECT ORIENTED PROGRAMMING 
+A class has  1) An Attribute   i.e could be variables
+             2) A Method       i.e could be defined functions
+
+                {OBJECT}      {class}
+                
+                  car =       CarBlueprint()
+
+
+import turtle
+import prettytable
+
+# timmy = turtle.Turtle()
+
+# my_screen = turtle.Screen()
+# print(my_screen.canvheight)
+# timmy.shape("turtle")
+# timmy.forward(100)
+# my_screen.exitonclick()
+
+from prettytable import PrettyTable
+table = PrettyTable()
+
+table.add_column("Pokemon Name", ["Pickachu", "Leyroit", "Mark"])
+table.add_column("Type", ["Electricity", "Water", "Fire"])
+print(table.align)
+print(table)
+
+
+
+DAY 17
+
+PascalCase      camelCase     snake_case
+
+an Attribute is a variable that is assoiciated with an object 
+
+
+class User:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+        self.followers = 0
+        self.following = 0
+
+    def follow(self, user):
+        user.followers += 1
+        self.following += 1
+
+
+user_1 = User("mark", 12)
+user_2 = User("annie", 9)
+
+user_1.follow(user_2)
+print(user_1.following)
+print(user_1.followers)
+print(user_2.following)
+print(user_2.followers)
+
+
+
+DAY 18 (TURTLE DOCUMENTATION)
+turtle definations 
+importing modules,
+Python standard library.
+
+
+
+DAY 23 PONG GAME
+PART 1
+1 create the screen and edges
+2 create the pad  and make it move
+3 another padle and make it move
+4 create the ball
+5 create the ball movemEnt 
+PART 2
+1 Detect colision with the wall
+2 Make it bounce back
+3 detect paddle misses
+3 create score board
+4 create game over
+
+
+
+DAY 25 PANDA LIBRARIES
+SERIES AND DATA FRAMES
+
+
+  ------> When dealing with CSV FILES panda is very recommended
+
+  
+import pandas
+
+data = pandas.read_csv(
+    "C:/Users/Hp/Documents/100Days of Python/Day25--Panda Library/weather_data.csv")
+temperature_list = data["temp"].to_list()
+print(temperature_list)
+s = 0
+for i in temperature_list:
+    s = s+i
+print(s/len(temperature_list))
+
+
+import pandas
+
+data = pandas.read_csv(
+    "C:/Users/Hp/Documents/100Days of Python/Day25--Panda Library/weather_data.csv")
+# max_temp = data["temp"].max()
+# print(max_temp)
+
+# PRINTS OUT THE ROWS OF THE DATA FRAMES
+
+print(data[data.temp == data.temp.max()])
+
+
+# Create DATATFRAME from scratch
+data_dic = {"student": ["Mark", "Mercy", "Ayo"],
+            "scores": [20, 30, 40]
+            }
+data2 = pandas.DataFrame(data_dic)
+
+data2.to_csv("new_data.csv")
+
+
+
+
+
+DAY 26   TKINTER
+
+
+Graphics User Interface
+
+def add(*args):
+    for n in args:
+        print(n + (n+1))
+
+
+print(add(3, 2, 5))
+
+
+class Car:
+    def __init__(self, **kwargs):
+        self.make = kwargs.get("make")
+        self.model = kwargs.get("model")
+
+
+my_car = Car(make="Nissan", model="GT-R")
+print(my_car.model)
+
+
+{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+from tkinter import *
+
+
+def button_clicked():
+    new_text = input.get()
+    print("I got clicked")
+    my_label.config(text=new_text)
+
+
+window = Tk()
+window.title("My First GUI")
+window.minsize(width=500, height=300)
+
+# Labels
+my_label = Label(text="I am a Label", font=("Arial", 24))
+my_label["text"] = "New Text"
+my_label.grid(column=0, row=0)
+# my_label.place(x=100, y=0)
+# my_label.pack()
+
+
+# Button
+button = Button(text="Click Me", command=button_clicked)
+button.grid(column=1, row=1)
+
+button2 = Button(text="Click Me", command=button_clicked)
+button2.grid(column=2, row=0)
+
+
+# Entry
+input = Entry(width=10)
+print(input.get())
+input.grid(column=3, row=2)
+
+window.mainloop()
+{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+from tkinter import *
+
+#Creating a new window and configurations
+window = Tk()
+window.title("Widget Examples")
+window.minsize(width=500, height=500)
+
+#Labels
+label = Label(text="This is old text")
+label.config(text="This is new text")
+label.pack()
+
+#Buttons
+def action():
+    print("Do something")
+
+#calls action() when pressed
+button = Button(text="Click Me", command=action)
+button.pack()
+
+#Entries
+entry = Entry(width=30)
+#Add some text to begin with
+entry.insert(END, string="Some text to begin with.")
+#Gets text in entry
+print(entry.get())
+entry.pack()
+
+#Text
+text = Text(height=5, width=30)
+#Puts cursor in textbox.
+text.focus()
+#Adds some text to begin with.
+text.insert(END, "Example of multi-line text entry.")
+#Get's current value in textbox at line 1, character 0
+print(text.get("1.0", END))
+text.pack()
+
+#Spinbox
+def spinbox_used():
+    #gets the current value in spinbox.
+    print(spinbox.get())
+spinbox = Spinbox(from_=0, to=10, width=5, command=spinbox_used)
+spinbox.pack()
+
+#Scale
+#Called with current scale value.
+def scale_used(value):
+    print(value)
+scale = Scale(from_=0, to=100, command=scale_used)
+scale.pack()
+
+#Checkbutton
+def checkbutton_used():
+    #Prints 1 if On button checked, otherwise 0.
+    print(checked_state.get())
+#variable to hold on to checked state, 0 is off, 1 is on.
+checked_state = IntVar()
+checkbutton = Checkbutton(text="Is On?", variable=checked_state, command=checkbutton_used)
+checked_state.get()
+checkbutton.pack()
+
+#Radiobutton
+def radio_used():
+    print(radio_state.get())
+#Variable to hold on to which radio button value is checked.
+radio_state = IntVar()
+radiobutton1 = Radiobutton(text="Option1", value=1, variable=radio_state, command=radio_used)
+radiobutton2 = Radiobutton(text="Option2", value=2, variable=radio_state, command=radio_used)
+radiobutton1.pack()
+radiobutton2.pack()
+
+
+#Listbox
+def listbox_used(event):
+    # Gets current selection from listbox
+    print(listbox.get(listbox.curselection()))
+
+listbox = Listbox(height=4)
+fruits = ["Apple", "Pear", "Orange", "Banana"]
+for item in fruits:
+    listbox.insert(fruits.index(item), item)
+listbox.bind("<<ListboxSelect>>", listbox_used)
+listbox.pack()
+window.mainloop()
+
+window = Tk()
+window.title("Language FlashCard")
+window.config(padx=50, pady=50, bg=BACKGROUND_COLOR)
+flip_timer = window.after(3000, func=flip_card)
+
+back_logo_img = PhotoImage(file="Day 32--Flashcard App/images/card_back.png")
+logo_img = PhotoImage(file="Day 32--Flashcard App/images/card_front.png")
+right_img = PhotoImage(file="Day 32--Flashcard App/images/right.png")
+wrong_img = PhotoImage(file="Day 32--Flashcard App/images/wrong.png")
+
+
+canvas = Canvas(width=800, height=536)
+card_background = canvas.create_image(400, 263, image=logo_img)
+canvas.grid(column=0, row=0, columnspan=2)
+canvas.config(bg=BACKGROUND_COLOR, highlightthickness=0)
+card_title = canvas.create_text(
+    400, 150, text="", font=("Arial", 40, "italic"))
+card_word = canvas.create_text(
+    400, 263, text="", font=("Arial", 60, "bold"))
+
+right_button = Button(image=right_img, highlightthickness=0, command=correct)
+right_button.grid(column=0, row=1)
+wrong_button = Button(image=wrong_img, highlightthickness=0, command=next_card)
+wrong_button.grid(column=1, row=1)
+
+next_card()
+window.mainloop()
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+
+
+DAY 30  ERRORS
+
+File Not Found error
+Key error
+Index error
+Type error
+Value error
+
+facebook_posts = [
+    {'Likes': 21, 'Comments': 2},
+    {'Likes': 13, 'Comments': 2, 'Shares': 1},
+    {'Likes': 33, 'Comments': 8, 'Shares': 3},
+    {'Comments': 4, 'Shares': 2},
+    {'Comments': 1, 'Shares': 1},
+    {'Likes': 19, 'Comments': 3}
+]
+
+{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}
+def count_likes(posts):
+
+    total_likes = 0
+    for post in posts:
+        try:
+            total_likes = total_likes + post['Likes']
+            
+        except KeyError:
+            pass
+    
+    return total_likes
+
+
+count_likes(facebook_posts)
+
+{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}
+
+fruits = ["Apple", "Pear", "Orange"]
+
+# Catch the exception and make sure the code runs without crashing.
+def make_pie(index):
+    try:
+        fruit = fruits[index]
+    except IndexError:
+        print("Fruit pie")
+    
+    else:
+        print(fruit + " pie")
+
+make_pie(4)
+{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}
+
+for i in range(5):
+   if i == 2:
+       print("Pass executed")
+       pass # Placeholder, does nothing
+   elif i == 3:
+       print("Continue executed")
+       continue # Skip the rest of this iteration
+   print(i)
+
+
+
+OUTPUT
+0
+1
+Pass executed
+2
+Continue executed
+4
+{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}
+
+
+
+
+DAY 33 SMTP AUTO-EMAIL
+
+with smtplib.SMTP("smtp.gmail.com", 587) as connection:
+    connection.starttls()
+
+    connection.login(MY_EMAIL, MY_PASSWORD)
+
+    connection.sendmail(
+        from_addr=MY_EMAIL,
+        to_addrs="marknjoku34@gmail.com",
+        msg="Subject:Hello\n\nThis is a test email."
+    )
+
+
+
+
+DAY 34  API ENDPOINTS
+from tkinter import *
+import requests
+
+
+def get_quote():
+    response = requests.get("https://api.kanye.rest")
+    response.raise_for_status()
+    data = response.json()
+    quote = data["quote"]
+    canvas.itemconfig(quote_text, text=quote)
+
+
+window = Tk()
+window.title("Kanye Says...")
+window.config(padx=50, pady=50)
+
+canvas = Canvas(width=300, height=414)
+background_img = PhotoImage(file="Day 34--API/Learning/background.png")
+canvas.create_image(150, 207, image=background_img)
+quote_text = canvas.create_text(150, 207, text="Kanye Quote Goes HERE", width=250, font=(
+    "Arial", 30, "bold"), fill="white")
+canvas.grid(row=0, column=0)
+
+kanye_img = PhotoImage(file="Day 34--API/Learning/kanye.png")
+kanye_button = Button(image=kanye_img, highlightthickness=0, command=get_quote)
+kanye_button.grid(row=1, column=0)
+
+
+window.mainloop()
+
+
+{{{{{{{{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+import requests
+from datetime import datetime
+
+MY_LAT = 47.533340
+MY_LOG = 21.625210
+parameters = {"lat": MY_LAT, "log": MY_LOG, "formatted": 0}
+response = requests.get(
+    "https://api.sunrise-sunset.org/v2?lat=36.7201600&lng=-4.4203400", params=parameters)
+response.raise_for_status()
+data = response.json()
+sunrise = data["sunrise"].split("T")[1].split(":")[0]
+sunset = data["sunset"].split("T")[1].split(":")[0]
+
+print(sunrise)
+print(sunset)
+time_now = datetime.now()
+print(time_now.hour)
+
+{{{{{{{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}}}}}}}
