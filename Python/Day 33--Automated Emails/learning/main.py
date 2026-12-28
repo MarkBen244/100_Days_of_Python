@@ -1,8 +1,18 @@
 import smtplib
 import datetime as dt
 import random
-MY_EMAIL = "yorojeff0@gmail.com"
-MY_PASSWORD = "maij oxml hgra dwmc"
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).parents[1] / ".env")
+
+MY_EMAIL = os.getenv("MY_EMAIL")
+MY_PASSWORD = os.getenv("MY_PASSWORD")
+
+if not all((MY_EMAIL, MY_PASSWORD)):
+    raise RuntimeError("Set MY_EMAIL and MY_PASSWORD in Day 33--Automated Emails/.env")
 
 with smtplib.SMTP("smtp.gmail.com", 587) as connection:
     connection.starttls()

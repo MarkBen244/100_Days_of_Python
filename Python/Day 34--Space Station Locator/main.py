@@ -2,12 +2,21 @@ import requests
 from datetime import datetime
 import smtplib
 import time
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 MY_LAT = 47.533340
 MY_LONG = 21.625210
 
-MY_EMAIL = "yorojeff0@gmail.com"
-MY_PASSWORD = "maij oxml hgra dwmc"
+load_dotenv(Path(__file__).with_name(".env"))
+
+MY_EMAIL = os.getenv("MY_EMAIL")
+MY_PASSWORD = os.getenv("MY_PASSWORD")
+
+if not all((MY_EMAIL, MY_PASSWORD)):
+    raise RuntimeError("Set MY_EMAIL and MY_PASSWORD in Day 34--Space Station Locator/.env")
 
 
 def is_iss_overhead():

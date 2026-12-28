@@ -2,10 +2,19 @@ import pandas
 import smtplib
 import datetime as dt
 import random
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 
-MY_EMAIL = "yorojeff0@gmail.com"
-MY_PASSWORD = "maij oxml hgra dwmc"
+load_dotenv(Path(__file__).with_name(".env"))
+
+MY_EMAIL = os.getenv("MY_EMAIL")
+MY_PASSWORD = os.getenv("MY_PASSWORD")
+
+if not all((MY_EMAIL, MY_PASSWORD)):
+    raise RuntimeError("Set MY_EMAIL and MY_PASSWORD in Day 33--Automated Emails/.env")
 
 
 now = dt.datetime.now()

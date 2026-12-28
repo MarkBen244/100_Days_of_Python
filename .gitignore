@@ -7,5 +7,9 @@ Higher_or_Lower.py
 .vscode
 .env
 **/.env
-Day 38 --Habbit Tracker/token.txt
+# Login details and tokens (matched in any folder)
+token.txt
+browser.json
+oauth.json
+passwords.json
 Day 40--Flight-Search-SerpAPI-Start/
