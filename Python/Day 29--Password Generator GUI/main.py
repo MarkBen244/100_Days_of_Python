@@ -3,6 +3,12 @@ from tkinter import messagebox
 from random import randint, shuffle, choice
 import pyperclip 
 import json
+from pathlib import Path
+
+# Files that sit in the same folder as this script
+PASSWORDS_FILE = Path(__file__).with_name("passwords.json")
+LOGO_FILE = Path(__file__).with_name("logo.png")
+
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
 #Password Generator Project
 def generate_password():
@@ -26,7 +32,7 @@ def generate_password():
 def find_password():
     website=website_input.get()
     try:
-        with open("D:/Documents/100Days of Python/Day 29--Password Generator GUI/passwords.json") as data_file:
+        with open(PASSWORDS_FILE) as data_file:
             data=json.load(data_file)
     except FileNotFoundError:
         messagebox.showinfo(title="Error", message="No Data Found")        
@@ -57,18 +63,18 @@ def save():
 
     else:
         try:
-            with open ("D:/Documents/100Days of Python/Day 29--Password Generator GUI/passwords.json","r")as data_file:
+            with open (PASSWORDS_FILE,"r")as data_file:
                 # Reading old data
                 data=json.load(data_file)
         except FileNotFoundError,json.JSONDecodeError:
-            with open ("D:/Documents/100Days of Python/Day 29--Password Generator GUI/passwords.json","w")as data_file:
+            with open (PASSWORDS_FILE,"w")as data_file:
                 data={}
                 json.dump(new_data,data_file,indent=4)
         else: 
             # Updating the old data with new data
             data.update(new_data)
             
-            with open ("D:/Documents/100Days of Python/Day 29--Password Generator GUI/passwords.json","w")as data_file:
+            with open (PASSWORDS_FILE,"w")as data_file:
                 json.dump(data, data_file,indent=4)
         finally:
             website_input.delete(0,END)
@@ -84,7 +90,7 @@ window.title("Password Manager")
 window.config(padx=50,pady=50)
 
 canvas=Canvas(height=200,width=200)
-logo_img=PhotoImage(file="D:/Documents/100Days of Python/Day 29--Password Generator GUI/logo.png")
+logo_img=PhotoImage(file=LOGO_FILE)
 canvas.create_image(100,100,image=logo_img)
 canvas.grid(column=1,row=0)
 
