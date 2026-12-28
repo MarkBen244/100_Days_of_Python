@@ -627,3 +627,26 @@ heading=soup.find(name="h1",id="name")
 
 section_heading=soup.find(name="h3",class_="heading")
 print(section_heading)
+
+
+DAY 49  SELENIUM
+
+from selenium import webdriver
+
+
+# Keep Chrome Open
+chrome_options=webdriver.ChromeOptions()
+chrome_options.add_experimental_option("detach",True)
+
+
+driver=webdriver.Chrome(options=chrome_options)
+driver.get("https://www.amazon.com")
+
+
+search_bar=driver.find_element(By.NAME,value="q")
+print(search_bar.get_attribute("placeholder"))
+driver.close()
+# closes the tabs
+
+driver.quit()
+# closes the entire browser

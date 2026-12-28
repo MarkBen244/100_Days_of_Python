@@ -2,7 +2,7 @@
 
 Welcome to my Python projects repository!
 
-This repository documents my progression through the **100 Days of Code: Python** course. I started with Python fundamentals, moved on to object-oriented applications and graphical apps, and am now building programs that work with real-world APIs. Each project was a hands-on way to practise programming concepts, solve problems and improve my ability to write clean, organised code.
+This repository documents my progression through the **100 Days of Code: Python** course. I started with Python fundamentals, moved on to object-oriented applications and graphical apps, built programs that work with real-world APIs, and am now learning web scraping and browser automation. Each project was a hands-on way to practise programming concepts, solve problems and improve my ability to write clean, organised code.
 
 ## 🚀 What You'll Find
 
@@ -19,6 +19,8 @@ The projects in this repository cover:
 * Automation: sending emails (`smtplib`) and SMS (**Twilio**)
 * Keeping secrets out of code with `.env` files
 * Logging, HTTP caching and automated testing with `unittest`
+* HTML basics: headings, paragraphs, lists and links
+* Web scraping with **BeautifulSoup** and browser automation with **Selenium**
 
 ## 🎮 Projects
 
@@ -76,9 +78,21 @@ The projects in this repository cover:
 | 39 | [🏋️ Workout Tracker](Python/Day%2039--Workout%20Tracker) | Turns plain-English workouts into Google Sheets rows |
 | Capstone | [✈️ Flight Deal Finder](Python/Flight%20Tracker%20Capstone%20Project) | Searches Google Flights through SerpAPI, looking for direct flights first and falling back to flights with stops. Sends SMS deal alerts and personalised emails to customers who signed up through a Google Form, then updates a Google Sheet. Includes logging, caching and 81 automated tests (capstone, parts 1 & 2) |
 
+### 🕸️ HTML, Web Scraping & Browser Automation
+
+I used the days between 39 and 45 to learn HTML, which prepared me for the web scraping projects that follow.
+
+| Day | Project | Description |
+| --- | --- | --- |
+| 40–44 | [🧱 Learning HTML](HTML) | Practice pages covering headings, paragraphs, void elements, lists and links |
+| 45 | [🎬 100 Movies](Python/Day%2045--Web%20Scraping) | Scrapes Empire magazine's list of 100 movies and saves the titles to a text file |
+| 46 | [🎵 Top 100 Songs Playlist](Python/Day%2046%20--Top%20100%20Songs) | Scrapes the top 100 songs for a chosen date and builds a private YouTube Music playlist |
+| 47 | [🛒 Amazon Price Tracker](Python/Day%2047--Amazon%20Price%20Tracker) | Scrapes the price from a practice copy of an Amazon product page |
+| 48 | [🌐 Selenium Web Browser](Python/Day%2048--Selenium%20Web%20Browser) | Controls Chrome and Edge from Python to read a menu and search Wikipedia |
+
 ## 📈 My Progress
 
-These projects show the stages of my Python learning journey. I started with programs of a few lines, moved on to object-oriented and multi-file applications, then built desktop GUIs. Now I'm connecting programs to real services through APIs.
+These projects show the stages of my Python learning journey. I started with programs of a few lines, moved on to object-oriented and multi-file applications, then built desktop GUIs and connected programs to real services through APIs. After learning the basics of HTML, I'm now scraping websites and controlling a browser from Python.
 
 The **Flight Deal Finder** capstone is my most complete project so far. It brings several APIs together, stores credentials safely in `.env` files, handles errors without crashing, and is tested with mocked API responses. In part 2 I extended it into a small customer alert service:
 - searches for direct flights first, then flights with stops
@@ -98,6 +112,8 @@ I'm continuing to build on these foundations as I move towards more advanced are
 * **requests**, **requests-cache** and REST APIs (Sheety, SerpAPI, Pixela, Open Trivia DB, Open Notify, weather, stock and news APIs)
 * **Google Sheets** and **Google Forms** (through Sheety)
 * **Twilio** (SMS) and **smtplib** (email)
+* **HTML**
+* **BeautifulSoup** (web scraping), **Selenium** (browser automation) and **ytmusicapi**
 * **python-dotenv**
 * **unittest**
 * **Git & GitHub**
@@ -111,7 +127,7 @@ cd "Python/Day 19--Turtle Race Bet!!"
 python main.py
 ```
 
-Projects that use API keys (Day 36 onwards) need packages and API keys. Each of them has its own README with setup steps and a `.env.example` listing the required settings. Secrets are never committed to this repository.
+The API projects from Day 36 onwards need packages and API keys. Each of them has its own README with setup steps and a `.env.example` listing the required settings. The projects from Day 45 onwards also need a few packages, and their READMEs list what to install. Secrets are never committed to this repository.
 
 ## 🎯 What's Next?
 
