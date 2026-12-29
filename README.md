@@ -89,6 +89,9 @@ I used the days between 39 and 45 to learn HTML, which prepared me for the web s
 | 46 | [🎵 Top 100 Songs Playlist](Python/Day%2046%20--Top%20100%20Songs) | Scrapes the top 100 songs for a chosen date and builds a private YouTube Music playlist |
 | 47 | [🛒 Amazon Price Tracker](Python/Day%2047--Amazon%20Price%20Tracker) | Scrapes the price from a practice copy of an Amazon product page |
 | 48 | [🌐 Selenium Web Browser](Python/Day%2048--Selenium%20Web%20Browser) | Controls Chrome and Edge from Python to read a menu and search Wikipedia |
+| 49 | [🏋️ Automated Gym Booking](Python/Day%2049--Automate%20Gym%20Booking) | Logs in to a practice gym site, books Tuesday and Thursday 6 PM classes or joins the waitlist, then verifies the bookings |
+| 51 | [🐦 Automate X Tweets](Python/Day%2051--Automate%20X%20tweets) | Measures internet speed on Speedtest and posts a complaint to the provider on X, comparing it with the promised speed |
+| 52 | [📸 Automate Instagram Followers](Python/Day%2052--Automate%20Instagram%20Foloowers) | Logs in to a practice Instagram-style site, opens a chosen account's followers and follows them one by one |
 
 ## 📈 My Progress
 

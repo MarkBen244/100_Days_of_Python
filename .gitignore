@@ -13,3 +13,5 @@ browser.json
 oauth.json
 passwords.json
 Day 40--Flight-Search-SerpAPI-Start/
+# Selenium browser data (matched in any folder)
+chrome_profile/
