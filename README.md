@@ -92,6 +92,7 @@ I used the days between 39 and 45 to learn HTML, which prepared me for the web s
 | 49 | [🏋️ Automated Gym Booking](Python/Day%2049--Automate%20Gym%20Booking) | Logs in to a practice gym site, books Tuesday and Thursday 6 PM classes or joins the waitlist, then verifies the bookings |
 | 51 | [🐦 Automate X Tweets](Python/Day%2051--Automate%20X%20tweets) | Measures internet speed on Speedtest and posts a complaint to the provider on X, comparing it with the promised speed |
 | 52 | [📸 Automate Instagram Followers](Python/Day%2052--Automate%20Instagram%20Foloowers) | Logs in to a practice Instagram-style site, opens a chosen account's followers and follows them one by one |
+| 53 | [🏠 Data Entry Automation](Python/Day%2053--Data%20Entry%20Capstone%20Project) | Scrapes rental listings from a practice copy of Zillow with BeautifulSoup, then uses Selenium to enter each address, price and link into a Google Form (capstone) |
 
 ## 📈 My Progress
 
